@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sewaan Peralatan Sukan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burgundy:#7a1230; --burgundy-dark:#5a0c22; --cream:#f7f0e3; --white:#fff;
+  --ink:#2b1a1f; --muted:#6f5b60; --green:#1f7a45; --grey:#8a8286; --line:#e8dcc8;
+  --head:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --body:'Figtree','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:var(--head);color:var(--burgundy);line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.section-title{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:8px}
+.section-sub{color:var(--muted);margin-bottom:36px;max-width:60ch}
+:focus-visible{outline:3px solid #d99a2b;outline-offset:2px}
+
+/* Nav */
+header{position:sticky;top:0;z-index:50;background:var(--burgundy);color:var(--white)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--head);font-weight:800;font-size:1.1rem;text-decoration:none;display:flex;gap:8px;align-items:center}
+.brand-logo {
+  height: 36px; /* Ubah nilai ini (cth. 32px - 42px) ikut kesesuaian */
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px; /* Pilihan: buang baris ini jika logo sudah transparent */
+}
+.nav ul{display:flex;gap:6px;list-style:none}
+.nav ul a{display:block;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500;font-size:.95rem}
+.nav ul a:hover{background:rgba(255,255,255,.14)}
+.menu-btn{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+
+/* Hero */
+/* Hero */
+/* Hero */
+.hero {
+  background: 
+    /* Lapisan gradient: Gelap di kiri (supaya teks jelas), lebih cerah/lutsinar di kanan (supaya gambar nampak) */
+    linear-gradient(90deg, rgba(58, 6, 20, 0.94) 0%, rgba(122, 18, 48, 0.78) 55%, rgba(122, 18, 48, 0.35) 100%),
+    /* Gambar latar penuh - tukar laluan fail di bawah */
+    url('images/hero-sukan.jpg');
+  background-size: cover;
+  background-position: right center; /* Fokus subjek gambar pada bahagian kanan */
+  background-repeat: no-repeat;
+  color: var(--white);
+  padding: 110px 0 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(2.1rem, 6vw, 3.8rem);
+  font-weight: 800;
+  max-width: 16ch;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  max-width: 48ch;
+  color: #f3e3e6;
+  margin-bottom: 32px;
+}
+
+/* Equipment */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(122,18,48,.14)}
+.thumb{height:170px;background:#f1e6d2;display:flex;align-items:center;justify-content:center;font-size:4.2rem}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:.85rem;color:var(--muted)}
+.card h3{font-size:1.2rem}
+.price{font:800 1.15rem var(--head);color:var(--burgundy);padding-top:10px;border-top:1px solid var(--line);margin-top:4px}
+.price small{font:500 .85rem var(--body);color:var(--muted)}
+.card p{font-size:.95rem;color:var(--muted);flex:1}
+.nav-cta{background:var(--cream)!important;color:var(--burgundy)!important;font-weight:600!important;margin-left:6px}
+.nav-cta:hover{background:#fff!important}
+/* Susunan Butang di Hero */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Gaya Asas Butang (Buang garis bawah & jadikan bulat moden) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 50px; /* Bucu bulat moden (pill shape) */
+  font: 600 1rem var(--body);
+  text-decoration: none; /* Buang garis bawah (underline) */
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Butang Utama: Tempah Sekarang (Warna Krim + Bayang) */
+.btn-light {
+  background: var(--cream);
+  color: var(--burgundy);
+  border: 2px solid var(--cream);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.btn-light:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Butang Kedua: Lihat Peralatan (Kesan Kaca Lutsinar / Glassmorphism) */
+.btn-outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #ffffff;
+  transform: translateY(-3px);
+}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);padding:13px 28px;font-size:1.05rem}
+.btn-outline:hover{background:rgba(255,255,255,.14)}
+.cta-box{margin-top:40px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
+.cta-box p{color:var(--muted);margin-bottom:16px}
+
+/* Terms */
+.terms ol{list-style:none;counter-reset:t;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.terms li{counter-increment:t;background:var(--white);border-left:5px solid var(--burgundy);border-radius:10px;padding:16px 18px 16px 56px;position:relative}
+.terms li::before{content:counter(t);position:absolute;left:18px;top:14px;font:800 1.3rem var(--head);color:var(--burgundy)}
+.note{margin-top:28px;padding:16px 20px;background:#f3e1d0;border-radius:10px;font-weight:500;color:var(--burgundy-dark)}
+
+/* Contact */
+.contact{background:var(--burgundy);color:#fff}
+.contact h2{color:#fff}.contact .section-sub{color:#ecd5da}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.info{background:rgba(255,255,255,.1);border-radius:14px;padding:20px}
+.info .ico{font-size:1.6rem}
+.info h3{color:#fff;font-size:1rem;margin:6px 0 4px}
+.info p,.info a{color:#f6e8eb;font-size:.98rem;word-break:break-word}
+
+/* Footer */
+footer{background:var(--burgundy-dark);color:#e8cfd5;padding:44px 0 24px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:30px}
+footer h3{color:#fff;font-size:1.05rem;margin-bottom:10px}
+footer ul{list-style:none}footer li{margin:4px 0}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+.copy{border-top:1px solid rgba(255,255,255,.18);margin-top:28px;padding-top:18px;font-size:.88rem;text-align:center}
+
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .menu-btn{display:block}
+  .nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:var(--burgundy-dark);flex-direction:column;padding:10px 20px 16px}
+  .nav ul.open{display:flex}
+  .foot{grid-template-columns:1fr}
+  .terms ol{grid-template-columns:1fr}
+  section{padding:52px 0}.hero{padding:64px 0 72px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">
+  <img src="images/logo-sukan.png" alt="Logo" class="brand-logo">
+  <span id="brandName"></span>
+</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka/tutup menu">☰</button>
+    <ul id="navList">
+      <li><a href="#home">Laman Utama</a></li>
+      <li><a href="#equipment">Peralatan Sukan</a></li>
+      <li><a href="#guidelines">Syarat Peminjaman</a></li>
+      <li><a href="#contact">Hubungi Kami</a></li>
+      <li><a class="tempah nav-cta" href="#" target="_blank" rel="noopener">Tempah Sekarang</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <h1>TAK PERLU BELI, SEWA JA BAH BOSKU!</h1>
+    <p>Kemudahan sewaan peralatan sukan khusus untuk mahasiswa. Jimat ruang bilik, jimat belanja, dan kekal aktif di kampus tanpa membebankan dompet anda.</p>
+    <div class="hero-actions">
+      <a class="tempah btn btn-light" href="#" target="_blank" rel="noopener">Tempah Sekarang</a>
+      <a class="btn btn-outline" href="#equipment">Lihat Peralatan</a>
+    </div>
+  </div>
+</section>
+
+<section id="equipment">
+  <div class="wrap">
+    <h2 class="section-title">Senarai Peralatan Sukan</h2>
+    <p class="section-sub">Semak peralatan yang tersedia di sini. Untuk meminjam, tekan “Tempah Sekarang” dan nyatakan peralatan pilihan anda dalam borang.</p>
+    <div class="grid" id="grid"></div>
+    <div class="cta-box">
+      <p>Sudah pilih peralatan? Isi borang tempahan dan nyatakan apa yang anda mahu pinjam.</p>
+      <a class="tempah btn" href="#" target="_blank" rel="noopener">Tempah Sekarang</a>
+    </div>
+  </div>
+</section>
+
+<section class="terms" id="guidelines">
+  <div class="wrap">
+    <h2 class="section-title">Syarat dan Peraturan Peminjaman</h2>
+    <p class="section-sub">Syarat ini terpakai untuk setiap permohonan peminjaman.</p>
+    <ol>
+      <li>Peminjaman peralatan hanya terbuka kepada mahasiswa universiti yang berdaftar.</li>
+      <li>Mahasiswa perlu memberikan maklumat yang tepat semasa mengisi borang peminjaman.</li>
+      <li>Peralatan yang dipinjam mestilah dipulangkan dalam tempoh yang telah ditetapkan.</li>
+      <li>Peminjam bertanggungjawab menjaga kebersihan dan keadaan peralatan sepanjang tempoh peminjaman.</li>
+      <li>Sebarang kerosakan atau kehilangan peralatan hendaklah digantikan dengan peralatan dari jenama yang sama ataupun bayar dengan harga asal.</li>
+      <li>Peralatan yang dipinjam tidak boleh dipindah milik atau diberikan kepada individu lain.</li>
+      <li>Peminjam perlu mematuhi prosedur pengambilan dan pemulangan peralatan yang ditetapkan.</li>
+      <li>Peminjam perlu membayar terlebih dahulu sebelum mengambil peralatan yang ingin disewa.</li>
+      <li>Kegagalan memulangkan peralatan dalam tempoh yang ditetapkan boleh menyebabkan sekatan peminjaman pada masa akan datang.</li>
+    </ol>
+    <p class="note">Sila baca dan fahami semua syarat peminjaman sebelum membuat permohonan.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="section-title">Hubungi Kami</h2>
+    <p class="section-sub">Ada pertanyaan tentang peralatan atau permohonan anda? Hubungi pihak pengurusan di sini.</p>
+    <div class="contact-grid" id="contactGrid"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><h3 id="fName"></h3><p id="fOrg"></p></div>
+      <div><h3>Pautan pantas</h3>
+        <ul><li><a href="#home">Laman Utama</a></li><li><a href="#equipment">Peralatan Sukan</a></li><li><a href="#guidelines">Syarat Peminjaman</a></li><li><a href="#contact">Hubungi Kami</a></li></ul>
+      </div>
+      <div><h3>Hubungi</h3><p id="fContact"></p></div>
+    </div>
+    <p class="copy" id="copy"></p>
+  </div>
+</footer>
+
+<script>
+/* ============ EDIT HERE ============ */
+const CONFIG = {
+  // Letak pautan Google Forms anda di sini. Semua butang “Tempah Sekarang” akan guna pautan ini.
+  FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSe1Jnrv0a-1zk_kNSm_n_QnbRpkKq8VOcrrRLruB_Z1TvZrhA/viewform?usp=publish-editor",
+  SITE_NAME: "Sewaan Peralatan Sukan",
+  ORG: "Majlis Mahasiswa Kolej Ungku Omar – Exco Inisiatif Sukan, Rekreasi dan Kecergasan Sidang Enthra",
+  CONTACT: {
+    team: "Exco Inisiatif Sukan, Rekreasi dan Kecergasan",
+    phone: "+60 13-689 4763",
+    email: "hanifhisyammmkuo2627@gmail.com",
+    hours: "Setiap Hari, 9:00 pagi – 9:00 malam",
+    location: "Kolej Ungku Omar, Kampus Sultan Azlan Shah, UPSI"
+  }
+};
+
+// price: harga sehari dalam RM (letak 0 untuk "Percuma")
+// image: letak laluan fail (cth. "images/bola-keranjang.jpg") untuk ganti ikon emoji.
+const EQUIPMENT = [
+  {name:"Net Sepak Takraw", cat:"Peralatan Net", icon:"🥅", desc:"Net standard untuk permainan dan latihan sepak takraw.", price:3, image:"images/net-sepak-takraw.jpeg"},
+  {name:"Net Bola Tampar", cat:"Peralatan Net", icon:"🕸️", desc:"Net bola tampar untuk gelanggang dalaman dan luar.", price:3, image:"images/net-bola-tampar.jpeg"},
+  {name:"Bola Tampar", cat:"Sukan Bola", icon:"🏐", desc:"Bola tampar lembut untuk permainan dalaman dan pantai.", price:5, image:"images/bola-tampar.jpg"},
+  {name:"Bola Sepak Takraw", cat:"Sukan Bola", icon:"🧶", desc:"Bola takraw rotan sintetik untuk latihan dan perlawanan.", price:5, image:"images/bola-sepak-takraw.jpg"},
+  {name:"Bola Keranjang", cat:"Sukan Bola", icon:"🏀", desc:"Bola keranjang saiz 7 untuk gelanggang dalam dan luar.", price:5, image:"images/bola-keranjang.jpg"},
+  {name:"Bola Jaring", cat:"Sukan Bola", icon:"🏐", desc:"Bola jaring saiz rasmi untuk latihan dan perlawanan persahabatan.", price:5, image:"images/bola-jaring.png"},
+  {name:"Set Catur", cat:"Permainan Papan", icon:"♟️", desc:"Set catur lengkap dengan papan dan buah catur.", price:3, image:"images/set-catur.jpg"},
+  {name:"Ular dan Tangga", cat:"Permainan Papan", icon:"🎲", desc:"Permainan papan klasik yang sesuai dimainkan beramai-ramai.", price:3, image:"images/ular-dan-tangga.jpeg"},
+  {name:"Raket dan Bola Tenis", cat:"Sukan Raket", icon:"🎾", desc:"Raket tenis dan bola tenis untuk permainan santai.", price:5, image:"images/raket-bola-tenis.jpg"},
+  {name:"Dart", cat:"Permainan Dalaman", icon:"🎯", desc:"Papan dart dan anak panah untuk permainan santai.", price:3, image:"images/dart.jpg"},
+  {name:"Carrom", cat:"Permainan Papan", icon:"🔴", desc:"Papan carrom lengkap dengan buah dan striker.", price:3, image:"images/carrom.jpg"},
+  {name:"Congkak", cat:"Permainan Tradisional", icon:"🟤", desc:"Papan congkak tradisional lengkap dengan biji.", price:3, image:"images/congkak.jpg"},
+  {name:"Tali Tarik Tali", cat:"Sukan Berpasukan", icon:"🪢", desc:"Tali tebal dan kukuh untuk pertandingan tarik tali berpasukan.", price:10, image:"images/tali-tarik-tali.jpg"}
+];
+/* ============ END EDIT ============ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+$("brandName").textContent = CONFIG.SITE_NAME;
+$("fName").textContent = CONFIG.SITE_NAME;
+$("fOrg").textContent = CONFIG.ORG;
+$("copy").textContent = "© " + new Date().getFullYear() + " " + CONFIG.SITE_NAME + ", " + CONFIG.ORG + ". Hak cipta terpelihara.";
+
+function renderGrid(){ $("grid").innerHTML = EQUIPMENT.map(e => `
+  <article class="card">
+    <div class="thumb">${e.image ? `<img src="${esc(e.image)}" alt="${esc(e.name)}" loading="lazy">` : `<span aria-hidden="true">${e.icon}</span>`}</div>
+    <div class="card-body">
+      <span class="cat">${esc(e.cat)}</span>
+      <h3>${esc(e.name)}</h3>
+      <p>${esc(e.desc)}</p>
+      <div class="price">${e.price > 0 ? "RM " + Number(e.price).toFixed(2) + " <small>/ hari</small>" : "Percuma"}</div>
+    </div>
+  </article>`).join(""); }
+renderGrid();
+
+
+const c = CONFIG.CONTACT;
+$("contactGrid").innerHTML = [
+  ["👥","Pengurusan",c.team],
+  ["📞","Nombor telefon",`<a href="tel:${esc(c.phone.replace(/[^+\d]/g,""))}">${esc(c.phone)}</a>`],
+  ["✉️","Alamat e-mel",`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`],
+  ["🕘","Waktu operasi",c.hours],
+  ["📍","Lokasi pengambilan &amp; pemulangan",c.location]
+].map(([i,t,v]) => `<div class="info"><div class="ico" aria-hidden="true">${i}</div><h3>${t}</h3><p>${v}</p></div>`).join("");
+$("fContact").innerHTML = `${esc(c.phone)}<br>${esc(c.email)}<br>${esc(c.hours)}`;
+
+document.querySelectorAll(".tempah").forEach(a => a.href = CONFIG.FORM_URL);
+
+$("menuBtn").addEventListener("click", () => $("navList").classList.toggle("open"));
+$("navList").addEventListener("click", e => { if (e.target.tagName === "A") $("navList").classList.remove("open"); });
+</script>
+</body>
+</html>
